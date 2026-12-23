@@ -61,3 +61,48 @@ entries `.` and `..`, both pointing to inode 1, so its size is 128 bytes.
 
 Use `pack_dirent(ino, name)` / `unpack_dirent(data, offset)`, so everyone uses the same format.
 
+
+
+## Part 3 – FUSE Integration
+
+The project includes a FUSE3 interface for mounting the custom filesystem image.
+
+### Requirements
+
+- Linux or WSL2 with FUSE3 support
+- Python 3
+- pyfuse3
+- trio
+
+### Create and mount the filesystem
+
+Create a 16 MiB filesystem image:
+
+```bash
+python3 mkfs.py test.fsimg --size 16M
+mkdir -p mnt
+python3 fuse_main.py test.fsimg mnt
+```
+
+Keep the mounting terminal open. In another terminal, access the filesystem:
+
+```bash
+ls -la mnt
+mkdir mnt/test_folder
+echo "Hello from FUSE!" > mnt/test_folder/hello.txt
+cat mnt/test_folder/hello.txt
+```
+
+Unmount the filesystem:
+
+```bash
+fusermount3 -u mnt
+```
+
+### Implemented operations
+
+The FUSE interface supports file and directory operations, reading, writing, deletion, metadata updates, filesystem statistics and synchronization.
+
+### Testing
+
+Manual tests verified mounting, unmounting, file and directory operations, filesystem statistics and persistence of file contents after remounting.
