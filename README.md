@@ -7,20 +7,23 @@ FUSE is only needed later by Part 3, to mount the image.
 | File | What it is |
 |---|---|
 | `disk.py` | The storage layer: superblock, bitmaps, inodes, block I/O, allocation |
+| `filesystem.py` | Filesystem operations: files, directories, reading, writing and deletion |
+| `fuse_main.py` | FUSE3 interface for mounting the filesystem |
 | `mkfs.py` | Creates an empty disk image with a root directory |
 | `run_part1.py` | Runs the tests, builds a demo image and opens the HTML view |
 | `visualize.py` | Writes `disk_view.html`, a browser view of any image |
 | `fsinfo.py` | Shows the layout and usage, dumps inodes, lists directories, checks consistency |
 | `tests/test_disk.py` | 29 unit tests |
+| `tests/test_part2.py` | Part 2 filesystem operation tests |
 
-## Run everything with one command
+## Run Part 1 demo
 
 ```bash
 python run_part1.py
 ```
 
-This runs the 29 tests, creates `disk.fsimg` with some demo files, prints the layout and check,
-then opens **`disk_view.html`** in your browser: a block map, the inodes and the folder tree.
+This command runs the Part 1 unit tests, creates a demo disk image, checks filesystem consistency and generates an HTML visualization. It does not run the Part 2 tests or mount the FUSE filesystem.
+
 To view any image: `python visualize.py disk.fsimg`.
 
 Use the `.fsimg` extension. Windows treats `.img` as a CD image and says it's "corrupted"
